@@ -7,6 +7,7 @@ import base64
 import random
 import sys
 import time
+import json
 
 import requests
 import urllib3
@@ -134,14 +135,22 @@ def finish_game_sheep(skin, rank_time):
     s = requests.session()
     s.keep_alive = False
     res = requests.get(finish_sheep_api % (rank_time, skin, header_t), headers=request_header, timeout=10, verify=False)
-    # err_code为0则成功
-    if res.json()["err_code"] == 0:
-        print("\033[1;36m恭喜你! 本次闯关羊群状态成功\033[0m")
-    else:
-        print(res.json())
-        print("请检查t的值是否获取正确!")
 
+    try:
+        # 专门修复 {err_code: 0, ...} 这种不规范的JSON
+        fixed_text = res.text.replace('err_code', '"err_code"').replace('err_msg', '"err_msg"').replace('data',
+                                                                                                        '"data"')
+        res_json = json.loads(fixed_text)
 
+        if res_json["err_code"] == 0:
+            print("\033[1;36m恭喜你! 本次闯关羊群状态成功\033[0m")
+        else:
+            print(res_json)
+            print("请检查t的值是否获取正确!")
+    except Exception:
+        # 如果修复后还解析失败，就打印原始信息
+        print("\033[1;31m解析服务器响应失败！可能是t值已过期或API已更改。\033[0m")
+        print("服务器返回的原始文本内容是:", res.text)
 """
 调用完成闯关话题
 Parameters:
@@ -153,14 +162,22 @@ def finish_game_topic(skin, rank_time):
     s = requests.session()
     s.keep_alive = False
     res = requests.get(finish_topic_api % (rank_time, skin, header_t), headers=request_header, timeout=10, verify=False)
-    # err_code为0则成功
-    if res.json()["err_code"] == 0:
+
+    # --- 新增的代码，用来修复服务器返回的不规范JSON ---
+    try:
+        fixed_text = res.text.replace('{', '{"').replace(':', '":').replace(',', ',"').replace('}', '"}')
+        res_json = json.loads(fixed_text)
+    except:
+        print("\033[1;31m解析服务器响应失败！可能是t值已过期或API已更改。\033[0m")
+        print("服务器返回的原始文本内容是:", res.text)
+        return  # 提前结束函数，避免下面的代码报错
+
+    # --- 修改过的判断逻辑 ---
+    if res_json["err_code"] == 0:
         print("\033[1;36m恭喜你! 本次闯关话题状态成功\033[0m")
     else:
-        print(res.json())
+        print(res_json)
         print("请检查t的值是否获取正确!")
-
-
 """
 等待随机时间
 Parameters:

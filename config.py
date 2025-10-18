@@ -13,7 +13,7 @@ SYS_CONFIG = {
     # 说明:
     # 1、 header_t: 就是直接使用自己获取的t值，header_t优先级填写则为最高
     # 2、 target_uid：就是通过其他t换目标uid的t值(uid的值就是游戏中头像下面可以看到ID)
-    "header_t": "",
+    "header_t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjEyMjI5MjUsInVpZCI6MTIyOTQ2NjU4LCJ2ZXIiOiIxIiwiZXh0IjoiMzYzMzMzMzE2NDMwMzAzOTM0MzI2NTM1MzQzOTY1NjU2MjM1NjI2MzMyNjM2NTM3IiwiY29kZSI6IjcwZDBhZTJhZDRkZjUyODQxMGExMTM0YTZjOTRjOWQ3IiwiZW5kIjoxNzYxMjIyOTI1NjQwLCJwbGEiOjEsIm9zX3R5cGUiOjN9.T1GfVbQPTaixIgTuJ7BkMXHXAIoqJ2eFqHoINOGrMCY",
     # target_uid: 目标uid，就是你要闯关帐号的uid，若使用header_t模式请填0
     "target_uid": 0,
     # 获取到的header中的user-agent值
@@ -25,7 +25,7 @@ SYS_CONFIG = {
     # 闯关羊群开关: 1开启/0关闭 ，默认打开
     "sheep_type": 1,
     # 闯关话题开关: 1开启/0关闭 ，默认开启
-    "topic_type": 1
+    "topic_type": 0
 }
 
 
